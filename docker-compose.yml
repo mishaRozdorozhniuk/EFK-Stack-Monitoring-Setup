@@ -28,6 +28,8 @@ services:
   fluent-bit:
     image: fluent/fluent-bit:2.2
     container_name: fluent-bit
+    ports:
+      - '24224:24224'
     volumes:
       - ./fluentd/conf/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
@@ -44,6 +46,11 @@ services:
       - '10000:10000'
     depends_on:
       - fluent-bit
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: 127.0.0.1:24224
+        tag: "nodejs-app"
     networks:
       - efk
 
